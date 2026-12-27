@@ -27,10 +27,8 @@ The full details are in the [project README](uit-student-portal/README.md).
 
 > Running the project creates `node_modules`, `client/dist` and sometimes `.env`, which holds the database password. Do not commit these.
 
-## Screenshots
+## Files
 
-> 📷 **Screenshot 1 (sign in):** _add my own screenshot here_
-
-> 📷 **Screenshot 2 (dashboard):** _add my own screenshot here_
-
-> 📷 **Screenshot 3 (Sunlight theme):** _add my own screenshot here_
+- `Lab10 - 23FA-040-SE.pdf`: the lab manual.
+- `Lab10 - 23FA-040-SE.docx`: the Word version, for adding the date and screenshots.
+- `uit-student-portal/`: the complete project code.
