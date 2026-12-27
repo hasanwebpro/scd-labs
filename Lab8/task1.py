@@ -47,7 +47,9 @@ class Matrix:
         answer = Matrix(self.rows, other.columns)
         for r in range(self.rows):
             for c in range(other.columns):
-                total = sum(self.get(r, k) * other.get(k, c) for k in range(self.columns))
+                total = 0
+                for k in range(self.columns):
+                    total += self.get(r, k) * other.get(k, c)
                 answer.set(r, c, total)
         return answer
 
