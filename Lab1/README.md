@@ -13,4 +13,4 @@ Revise requirement development by preparing a requirements document.
 
 ## Files
 
-- `Lab1.pdf`: the complete lab manual with the solution.
+- `LAB1 - 23FA-040-SE.pdf`: the complete lab manual with the solution.

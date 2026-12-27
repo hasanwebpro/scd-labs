@@ -16,4 +16,4 @@ Build fault-tolerant programs with exception handling.
 
 ## Files
 
-- `Lab6.pdf`: the complete lab manual with the solution.
+- `Lab6 - 23FA-040-SE.pdf`: the complete lab manual with the solution.

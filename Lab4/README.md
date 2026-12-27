@@ -15,4 +15,4 @@ Use functional programming in Python, and tell mutable and immutable data types 
 
 ## Files
 
-- `Lab4.pdf`: the complete lab manual with the solution.
+- `Lab4 - 23FA-040-SE.pdf`: the complete lab manual with the solution.

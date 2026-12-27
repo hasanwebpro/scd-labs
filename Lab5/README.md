@@ -14,4 +14,4 @@ Improve code quality with static analysis tools and refactoring.
 
 ## Files
 
-- `Lab5.pdf`: the complete lab manual with the solution.
+- `Lab5 - 23FA-040-SE.pdf`: the complete lab manual with the solution.

@@ -26,7 +26,7 @@ python task1.py
 
 ## Files
 
-- `Lab7.pdf`: the lab manual.
-- `Lab7.docx`: the Word version, for adding the date and screenshots.
+- `Lab7 - 23FA-040-SE.pdf`: the lab manual.
+- `Lab7 - 23FA-040-SE.docx`: the Word version, for adding the date and screenshots.
 - `task*.py`: the code.
 - `run_lab.bat`: runs the tasks one by one.

@@ -14,4 +14,4 @@ Plan and analyse a software project.
 
 ## Files
 
-- `Lab2.pdf`: the complete lab manual with the solution.
+- `LAB2 - 23FA-040-SE.pdf`: the complete lab manual with the solution.

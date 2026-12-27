@@ -14,4 +14,4 @@ Study the procedural and object-oriented programming paradigms.
 
 ## Files
 
-- `Lab3.pdf`: the complete lab manual with the solution.
+- `Lab3 - 23FA-040-SE.pdf`: the complete lab manual with the solution.
