@@ -1,6 +1,6 @@
 import unittest
 
-from bank_account import BankAccount
+from task3 import BankAccount
 
 
 class TestBankAccount(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from shopping_cart import ShoppingCart
+from task4 import ShoppingCart
 
 
 class TestShoppingCart(unittest.TestCase):

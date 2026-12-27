@@ -1,6 +1,6 @@
 import unittest
 
-from string_utils import count_vowels, is_palindrome, reverse_string
+from task2 import count_vowels, is_palindrome, reverse_string
 
 
 class TestReverseString(unittest.TestCase):

@@ -13,7 +13,7 @@
 
 ## Task 1: Repository for all labs
 
-This repository holds the lab work of the semester. The labs are in the `labs` folder, and the main `README.md` lists them.
+This repository holds the lab work of the semester. The labs are in the folders `Lab1` to `Lab11`, and the main `README.md` lists them.
 
 > 📷 **Screenshot 1 (repository page):** _add my own screenshot here_
 

@@ -1,6 +1,6 @@
 import unittest
 
-from temperature import to_celsius, to_fahrenheit
+from task1 import to_celsius, to_fahrenheit
 
 # (fahrenheit, celsius) pairs that are known to be equal
 KNOWN_PAIRS = [(32, 0), (212, 100), (98.6, 37), (-40, -40), (0, -17.7777778)]
