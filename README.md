@@ -6,3 +6,4 @@ Lab work for CSE-301, Software Construction and Development.
 |---|---|
 | Labs 1 to 6 | PDF files in the [labs](labs) folder |
 | [Lab 7](labs/Lab7) | Threads and processes |
+| [Lab 8](labs/Lab8) | Abstract data types |
