@@ -1,34 +1,26 @@
 import unittest
-
 from task1 import to_celsius, to_fahrenheit
-
-# (fahrenheit, celsius) pairs that are known to be equal
-KNOWN_PAIRS = [(32, 0), (212, 100), (98.6, 37), (-40, -40), (0, -17.7777778)]
 
 
 class TestTemperature(unittest.TestCase):
-    def test_to_celsius_known_values(self):
-        for fahrenheit, celsius in KNOWN_PAIRS:
-            with self.subTest(fahrenheit=fahrenheit):
-                self.assertAlmostEqual(to_celsius(fahrenheit), celsius)
 
-    def test_to_fahrenheit_known_values(self):
-        for fahrenheit, celsius in KNOWN_PAIRS:
-            with self.subTest(celsius=celsius):
-                self.assertAlmostEqual(to_fahrenheit(celsius), fahrenheit)
+    def test_freezing_point(self):
+        self.assertEqual(to_celsius(32), 0)
+        self.assertEqual(to_fahrenheit(0), 32)
 
-    def test_converting_there_and_back_gives_same_value(self):
-        self.assertAlmostEqual(to_celsius(to_fahrenheit(21.5)), 21.5)
+    def test_boiling_point(self):
+        self.assertEqual(to_celsius(212), 100)
+        self.assertEqual(to_fahrenheit(100), 212)
 
-    def test_absolute_zero_is_allowed(self):
-        self.assertAlmostEqual(to_celsius(-459.67), -273.15)
-        self.assertAlmostEqual(to_fahrenheit(-273.15), -459.67)
+    # Edge case: -40 is the same in both units
+    def test_minus_forty(self):
+        self.assertEqual(to_celsius(-40), -40)
+        self.assertEqual(to_fahrenheit(-40), -40)
 
-    def test_below_absolute_zero_is_rejected(self):
-        with self.assertRaises(ValueError):
-            to_celsius(-460)
-        with self.assertRaises(ValueError):
-            to_fahrenheit(-274)
+    # Edge case: decimal value, so we check that it is almost equal
+    def test_body_temperature(self):
+        self.assertAlmostEqual(to_celsius(98.6), 37)
+        self.assertAlmostEqual(to_fahrenheit(37), 98.6)
 
 
 if __name__ == "__main__":

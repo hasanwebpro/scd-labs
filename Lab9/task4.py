@@ -1,38 +1,39 @@
-"""Task 4: shopping cart."""
+# Task 4: shopping cart
 
 
 class ShoppingCart:
     def __init__(self):
-        self._prices = {}
-        self._quantities = {}
-        self._discount = 0
+        self.prices = {}      # product name and its price
+        self.quantities = {}  # product name and its quantity
+        self.discount = 0     # discount in percent
 
     def add_item(self, name, price, quantity):
         if price <= 0:
             raise ValueError("Price must be positive")
         if quantity <= 0:
             raise ValueError("Quantity must be greater than zero")
-        # Same product again: add to its quantity and use the newest price
-        self._prices[name] = price
-        self._quantities[name] = self._quantities.get(name, 0) + quantity
+        self.prices[name] = price
+        if name in self.quantities:
+            self.quantities[name] += quantity  # same product again
+        else:
+            self.quantities[name] = quantity
 
     def remove_item(self, name):
-        if name not in self._prices:
-            raise KeyError(f"{name} is not in the cart")
-        del self._prices[name]
-        del self._quantities[name]
+        if name not in self.prices:
+            raise KeyError("Product is not in the cart")
+        del self.prices[name]
+        del self.quantities[name]
 
     def apply_discount(self, percentage):
-        """Set the discount. A new discount replaces the old one."""
-        if not 0 <= percentage <= 100:
+        if percentage < 0 or percentage > 100:
             raise ValueError("Discount must be between 0 and 100")
-        self._discount = percentage
+        self.discount = percentage
 
     def get_item_count(self):
-        return sum(self._quantities.values())
+        return sum(self.quantities.values())
 
     def get_total(self):
-        full_price = sum(
-            price * self._quantities[name] for name, price in self._prices.items()
-        )
-        return full_price * (100 - self._discount) / 100
+        total = 0
+        for name in self.prices:
+            total += self.prices[name] * self.quantities[name]
+        return total - total * self.discount / 100

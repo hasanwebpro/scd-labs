@@ -1,5 +1,5 @@
 @echo off
-rem Runs each task of this lab. Take a screenshot at every pause.
+rem Runs the tasks of this lab one by one.
 cd /d "%~dp0"
 color F0
 set PYTHONDONTWRITEBYTECODE=1
@@ -12,7 +12,7 @@ echo ^> python test_task1.py
 echo.
 %PY% test_task1.py
 echo.
-echo Take the screenshot now, then press any key.
+echo Press any key to continue.
 pause >nul
 
 cls
@@ -21,7 +21,7 @@ echo ^> python test_task2.py
 echo.
 %PY% test_task2.py
 echo.
-echo Take the screenshot now, then press any key.
+echo Press any key to continue.
 pause >nul
 
 cls
@@ -30,7 +30,7 @@ echo ^> python test_task3.py
 echo.
 %PY% test_task3.py
 echo.
-echo Take the screenshot now, then press any key.
+echo Press any key to continue.
 pause >nul
 
 cls
@@ -39,7 +39,7 @@ echo ^> python test_task4.py
 echo.
 %PY% test_task4.py
 echo.
-echo Take the screenshot now, then press any key.
+echo Press any key to continue.
 pause >nul
 
 echo All tasks are finished.

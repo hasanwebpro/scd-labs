@@ -27,7 +27,7 @@ python test_task1.py
 ## Files
 
 - `Lab9 - 23FA-040-SE.pdf`: the lab manual.
-- `Lab9 - 23FA-040-SE.docx`: the Word version, for adding the date and screenshots.
+- `Lab9 - 23FA-040-SE.docx`: the Word version, for adding the date.
 - `task*.py`: the code.
 - `test_task*.py`: the unit tests.
 - `run_lab.bat`: runs the tests one by one.

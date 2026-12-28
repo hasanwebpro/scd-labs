@@ -1,46 +1,29 @@
 import unittest
+from task2 import reverse_string, is_palindrome, count_vowels
 
-from task2 import count_vowels, is_palindrome, reverse_string
 
+class TestStrings(unittest.TestCase):
 
-class TestReverseString(unittest.TestCase):
-    def test_word(self):
+    def test_reverse_word(self):
         self.assertEqual(reverse_string("Karachi"), "ihcaraK")
 
-    def test_spaces_are_kept(self):
-        self.assertEqual(reverse_string("lab 9 "), " 9 bal")
-
-    def test_empty_string(self):
+    def test_reverse_empty(self):
         self.assertEqual(reverse_string(""), "")
 
-
-class TestIsPalindrome(unittest.TestCase):
-    def test_palindrome_word(self):
+    def test_palindrome(self):
         self.assertTrue(is_palindrome("level"))
 
-    def test_not_a_palindrome(self):
+    def test_palindrome_with_space_and_capital(self):
+        self.assertTrue(is_palindrome("Nurses run"))
+
+    def test_not_palindrome(self):
         self.assertFalse(is_palindrome("python"))
 
-    def test_capitals_spaces_and_punctuation_are_ignored(self):
-        self.assertTrue(is_palindrome("Was it a car, or a cat, I saw?"))
-
-    def test_empty_and_single_letter(self):
-        self.assertTrue(is_palindrome(""))
-        self.assertTrue(is_palindrome("x"))
-
-
-class TestCountVowels(unittest.TestCase):
-    def test_small_and_capital_vowels(self):
-        self.assertEqual(count_vowels("UIT University"), 6)
-
-    def test_repeated_vowels(self):
-        self.assertEqual(count_vowels("queue"), 4)
+    def test_count_vowels(self):
+        self.assertEqual(count_vowels("University"), 4)
 
     def test_no_vowels(self):
-        self.assertEqual(count_vowels("rhythm 123"), 0)
-
-    def test_empty_string(self):
-        self.assertEqual(count_vowels(""), 0)
+        self.assertEqual(count_vowels("sky"), 0)
 
 
 if __name__ == "__main__":

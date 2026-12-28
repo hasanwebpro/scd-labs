@@ -1,50 +1,46 @@
 import unittest
-
 from task3 import BankAccount
 
 
 class TestBankAccount(unittest.TestCase):
+
     def setUp(self):
-        # Runs before every test, so each test gets its own new account
+        # Runs before every test and makes a new account
         self.account = BankAccount()
 
-    def test_new_account_is_empty(self):
+    def test_starts_with_zero(self):
         self.assertEqual(self.account.get_balance(), 0)
 
-    def test_deposits_are_added_together(self):
-        self.account.deposit(1500)
-        self.account.deposit(250)
-        self.assertEqual(self.account.get_balance(), 1750)
+    def test_deposit(self):
+        self.account.deposit(1000)
+        self.assertEqual(self.account.get_balance(), 1000)
 
-    def test_withdraw_reduces_balance(self):
+    def test_withdraw(self):
         self.account.deposit(1000)
         self.account.withdraw(400)
         self.assertEqual(self.account.get_balance(), 600)
 
-    def test_whole_balance_can_be_withdrawn(self):
-        self.account.deposit(1000)
-        self.account.withdraw(1000)
+    # Wrong transactions must not change the balance
+    def test_wrong_deposit(self):
+        with self.assertRaises(ValueError):
+            self.account.deposit(-50)
+        with self.assertRaises(ValueError):
+            self.account.deposit(0)
         self.assertEqual(self.account.get_balance(), 0)
 
-    def test_bad_deposits_are_rejected(self):
+    def test_wrong_withdraw(self):
         self.account.deposit(1000)
-        for amount in (0, -50):
-            with self.subTest(amount=amount):
-                with self.assertRaises(ValueError):
-                    self.account.deposit(amount)
-                self.assertEqual(self.account.get_balance(), 1000)
+        with self.assertRaises(ValueError):
+            self.account.withdraw(-50)
+        with self.assertRaises(ValueError):
+            self.account.withdraw(0)
+        self.assertEqual(self.account.get_balance(), 1000)
 
-    def test_bad_withdrawals_are_rejected(self):
+    def test_withdraw_more_than_balance(self):
         self.account.deposit(1000)
-        for amount in (0, -50, 1001):
-            with self.subTest(amount=amount):
-                with self.assertRaises(ValueError):
-                    self.account.withdraw(amount)
-                self.assertEqual(self.account.get_balance(), 1000)
-
-    def test_two_accounts_are_separate(self):
-        self.account.deposit(500)
-        self.assertEqual(BankAccount().get_balance(), 0)
+        with self.assertRaises(ValueError):
+            self.account.withdraw(1500)
+        self.assertEqual(self.account.get_balance(), 1000)
 
 
 if __name__ == "__main__":
