@@ -7,7 +7,7 @@ class Matrix:
         self.rows = rows
         self.columns = columns
         self.data = []
-        for r in range(rows):
+        for _ in range(rows):
             self.data.append([fill_value] * columns)
 
     def get(self, row, column):

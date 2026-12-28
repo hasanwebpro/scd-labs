@@ -7,6 +7,14 @@ class SparseMatrix:
     def __init__(self, rows, columns):
         self.rows = rows
         self.columns = columns
+        self.values = []  # only the non-zero values
+
+    # COO and CSR write their own get() and set()
+    def get(self, row, column):
+        raise NotImplementedError
+
+    def set(self, row, column, value):
+        raise NotImplementedError
 
     def transpose(self):
         # type(self) makes a new matrix of the same kind (COO or CSR)
@@ -46,18 +54,17 @@ class COOMatrix(SparseMatrix):
         super().__init__(rows, columns)
         self.row_list = []
         self.column_list = []
-        self.values = []
 
     def get(self, row, column):
-        for i in range(len(self.values)):
-            if self.row_list[i] == row and self.column_list[i] == column:
+        for i, stored_row in enumerate(self.row_list):
+            if stored_row == row and self.column_list[i] == column:
                 return self.values[i]
         return 0  # not stored, so the value is zero
 
     def set(self, row, column, value):
         # Remove the old value, if there is one
-        for i in range(len(self.values)):
-            if self.row_list[i] == row and self.column_list[i] == column:
+        for i, stored_row in enumerate(self.row_list):
+            if stored_row == row and self.column_list[i] == column:
                 del self.row_list[i]
                 del self.column_list[i]
                 del self.values[i]
@@ -75,7 +82,6 @@ class CSRMatrix(SparseMatrix):
 
     def __init__(self, rows, columns):
         super().__init__(rows, columns)
-        self.values = []
         self.column_list = []
         self.row_start = [0] * (rows + 1)
 
@@ -107,27 +113,29 @@ class CSRMatrix(SparseMatrix):
             self.row_start[r] += step
 
 
-def test_matrix(a, b):
-    a.set(0, 0, 5)
-    a.set(1, 2, 8)
-    a.set(2, 1, 3)
-    b.set(0, 0, 1)
-    b.set(2, 2, 6)
-    print("Matrix A:       ", a.to_dense())
-    print("Matrix B:       ", b.to_dense())
-    print("Element (1, 2): ", a.get(1, 2))
-    print("Non-zero count: ", a.non_zero_count())
-    print("Transpose of A: ", a.transpose().to_dense())
-    print("A + B:          ", a.add(b).to_dense())
+def test_matrix(m, n):
+    m.set(0, 0, 5)
+    m.set(1, 2, 8)
+    m.set(2, 1, 3)
+    n.set(0, 0, 1)
+    n.set(2, 2, 6)
+    print("Matrix A:       ", m.to_dense())
+    print("Matrix B:       ", n.to_dense())
+    print("Element (1, 2): ", m.get(1, 2))
+    print("Non-zero count: ", m.non_zero_count())
+    print("Transpose of A: ", m.transpose().to_dense())
+    print("A + B:          ", m.add(n).to_dense())
 
 
 print("COO Matrix")
-a = COOMatrix(3, 3)
-test_matrix(a, COOMatrix(3, 3))
-print("Rows:", a.row_list, " Columns:", a.column_list, " Values:", a.values)
+coo = COOMatrix(3, 3)
+test_matrix(coo, COOMatrix(3, 3))
+print("Rows:", coo.row_list, " Columns:", coo.column_list,
+      " Values:", coo.values)
 
 print()
 print("CSR Matrix")
-a = CSRMatrix(3, 3)
-test_matrix(a, CSRMatrix(3, 3))
-print("Row start:", a.row_start, " Columns:", a.column_list, " Values:", a.values)
+csr = CSRMatrix(3, 3)
+test_matrix(csr, CSRMatrix(3, 3))
+print("Row start:", csr.row_start, " Columns:", csr.column_list,
+      " Values:", csr.values)
