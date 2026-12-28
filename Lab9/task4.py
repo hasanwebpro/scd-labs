@@ -34,6 +34,6 @@ class ShoppingCart:
 
     def get_total(self):
         total = 0
-        for name in self.prices:
-            total += self.prices[name] * self.quantities[name]
+        for name, price in self.prices.items():
+            total += price * self.quantities[name]
         return total - total * self.discount / 100

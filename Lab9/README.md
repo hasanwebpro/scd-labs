@@ -15,6 +15,7 @@ Study test-driven development and unit testing in Python.
 - **Task 4 (`task4.py`):** `ShoppingCart` class.
 
 Each file has its own tests, for example `test_task1.py`.
+- **Static analysis:** flake8, pylint, mypy and bandit reports for the code.
 
 ## How to run
 
@@ -27,7 +28,7 @@ python test_task1.py
 ## Files
 
 - `Lab9 - 23FA-040-SE.pdf`: the lab manual.
-- `Lab9 - 23FA-040-SE.docx`: the Word version, for adding the date.
+- `Lab9 - 23FA-040-SE.docx`: the Word version of the manual.
 - `task*.py`: the code.
 - `test_task*.py`: the unit tests.
 - `run_lab.bat`: runs the tests one by one.
