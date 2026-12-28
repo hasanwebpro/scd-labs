@@ -1,106 +1,75 @@
-"""Task 2 (second part): Undo/Redo manager built on two stacks."""
+# Task 2 (Part 2): Undo/Redo manager using two stacks
 
 
 class Stack:
-    """Last in, first out. The end of the list is the top."""
+    """The last item added is the first item removed."""
 
     def __init__(self):
-        self._items = []
+        self.items = []
 
     def push(self, item):
-        self._items.append(item)
+        self.items.append(item)
 
     def pop(self):
-        if self.is_empty():
-            raise IndexError("The stack is empty")
-        return self._items.pop()
-
-    def peek(self):
-        if self.is_empty():
-            raise IndexError("The stack is empty")
-        return self._items[-1]
+        return self.items.pop()
 
     def is_empty(self):
-        return not self._items
-
-    def clear(self):
-        self._items.clear()
+        return len(self.items) == 0
 
 
 class TextEditor:
-    """Every action is saved as ("write" or "delete", the text involved)."""
-
     def __init__(self):
         self.text = ""
-        self._undo_stack = Stack()
-        self._redo_stack = Stack()
+        self.undo_stack = Stack()
+        self.redo_stack = Stack()
 
-    def _append(self, text):
-        self.text += text
-
-    def _cut(self, length):
-        self.text = self.text[: len(self.text) - length]
-
-    def _record(self, action, text):
-        self._undo_stack.push((action, text))
-        self._redo_stack.clear()  # after a new action there is nothing to redo
-
-    def write(self, text):
-        if text:
-            self._append(text)
-            self._record("write", text)
+    def write(self, new_text):
+        self.undo_stack.push(self.text)  # save the old text for undo
+        self.redo_stack = Stack()        # a new action clears redo
+        self.text = self.text + new_text
 
     def delete(self, n_chars):
-        if n_chars < 0:
-            raise ValueError("Cannot delete a negative number of characters")
-        n_chars = min(n_chars, len(self.text))
-        if n_chars:
-            removed = self.text[-n_chars:]
-            self._cut(n_chars)
-            self._record("delete", removed)
+        self.undo_stack.push(self.text)
+        self.redo_stack = Stack()
+        keep = max(0, len(self.text) - n_chars)  # never less than zero
+        self.text = self.text[:keep]
 
     def undo(self):
-        """Reverse the last action. Returns False if there is none."""
-        if self._undo_stack.is_empty():
-            return False
-        action, text = self._undo_stack.pop()
-        if action == "write":
-            self._cut(len(text))
-        else:
-            self._append(text)
-        self._redo_stack.push((action, text))
-        return True
+        if self.undo_stack.is_empty():
+            print("Nothing to undo")
+            return
+        self.redo_stack.push(self.text)    # save the text for redo
+        self.text = self.undo_stack.pop()  # go back to the old text
 
     def redo(self):
-        """Repeat the last undone action. Returns False if there is none."""
-        if self._redo_stack.is_empty():
-            return False
-        action, text = self._redo_stack.pop()
-        if action == "write":
-            self._append(text)
-        else:
-            self._cut(len(text))
-        self._undo_stack.push((action, text))
-        return True
+        if self.redo_stack.is_empty():
+            print("Nothing to redo")
+            return
+        self.undo_stack.push(self.text)
+        self.text = self.redo_stack.pop()
 
 
-if __name__ == "__main__":
-    editor = TextEditor()
+editor = TextEditor()
 
-    def step(label, result=None):
-        note = "  (nothing to do)" if result is False else ""
-        print(f"{label:<20} -> '{editor.text}'{note}")
+editor.write("Hello")
+print("Write Hello:  ", editor.text)
 
-    step("start")
-    step("write 'Software'", editor.write("Software"))
-    step("write ' Lab 8'", editor.write(" Lab 8"))
-    step("delete 2", editor.delete(2))
-    step("undo", editor.undo())
-    step("undo", editor.undo())
-    step("redo", editor.redo())
-    step("write '!'", editor.write("!"))
-    step("redo", editor.redo())
-    step("undo", editor.undo())
-    step("undo", editor.undo())
-    step("undo", editor.undo())
-    step("undo", editor.undo())
+editor.write(" World")
+print("Write World:  ", editor.text)
+
+editor.delete(3)
+print("Delete 3:     ", editor.text)
+
+editor.undo()
+print("Undo:         ", editor.text)
+
+editor.undo()
+print("Undo:         ", editor.text)
+
+editor.redo()
+print("Redo:         ", editor.text)
+
+editor.redo()
+print("Redo:         ", editor.text)
+
+editor.redo()
