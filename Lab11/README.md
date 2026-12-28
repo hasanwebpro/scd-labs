@@ -15,4 +15,4 @@ Create and manage a structured repository with Git and GitHub.
 ## Files
 
 - `Lab11 - 23FA-040-SE.pdf`: the lab manual.
-- `Lab11 - 23FA-040-SE.docx`: the Word version, for adding the date.
+- `Lab11 - 23FA-040-SE.docx`: the Word version of the manual.

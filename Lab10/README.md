@@ -1,5 +1,8 @@
 # Lab 10: Project - UIT Student Portal
 
+**Course:** CSE-301, Software Construction and Development (Fall 2026)  
+**Student:** Syed Hassan Bukhari (23FA-040-SE)
+
 A rebuild of the UIT University student portal, made with React, Express, Node.js and MySQL. It uses made-up demo data.
 
 The project was built in its own repository, [uit-student-portal](https://github.com/hasanwebpro/uit-student-portal), and is copied here for the lab.
@@ -30,5 +33,5 @@ The full details are in the [project README](uit-student-portal/README.md).
 ## Files
 
 - `Lab10 - 23FA-040-SE.pdf`: the lab manual.
-- `Lab10 - 23FA-040-SE.docx`: the Word version, for adding the date.
+- `Lab10 - 23FA-040-SE.docx`: the Word version of the manual.
 - `uit-student-portal/`: the complete project code.
