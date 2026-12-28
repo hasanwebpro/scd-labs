@@ -15,3 +15,5 @@ Lab work for CSE-301, Software Construction and Development.
 | [Lab 9](Lab9) | Test-driven development |
 | [Lab 10](Lab10) | Project: UIT student portal |
 | [Lab 11](Lab11) | Git and GitHub |
+
+All lab manuals in one PDF: [Compiled Lab](Compiled%20Lab)
