@@ -2,11 +2,11 @@
 import multiprocessing
 
 
-def add_numbers(counter):
-    for i in range(100_000):
+def add_numbers(shared):
+    for _ in range(100_000):
         # The lock lets only one process change the counter at a time
-        with counter.get_lock():
-            counter.value += 1
+        with shared.get_lock():
+            shared.value += 1
 
 
 if __name__ == "__main__":

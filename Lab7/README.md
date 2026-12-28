@@ -15,6 +15,7 @@ Design and implement concurrent programs with threads and processes.
 - **Task 3, Part 2 (`task3_processes.py`):** creating two processes.
 - **Task 4 (`task4.py`):** time of 2 threads compared with 2 processes.
 - **Task 5 (`task5.py`):** a counter shared between processes.
+- **Static analysis:** flake8, pylint, mypy and bandit reports for the code.
 
 ## How to run
 
@@ -27,6 +28,6 @@ python task1.py
 ## Files
 
 - `Lab7 - 23FA-040-SE.pdf`: the lab manual.
-- `Lab7 - 23FA-040-SE.docx`: the Word version, for adding the date.
+- `Lab7 - 23FA-040-SE.docx`: the Word version of the manual.
 - `task*.py`: the code.
 - `run_lab.bat`: runs the tasks one by one.

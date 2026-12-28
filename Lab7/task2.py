@@ -13,7 +13,7 @@ def show(line_number, message):
 
 def write_file():
     items = ["Milk", "Bread", "Eggs"]
-    with open(FILE_NAME, "w") as file:
+    with open(FILE_NAME, "w", encoding="utf-8") as file:
         for number, item in enumerate(items, start=1):
             file.write(item + "\n")
             show(number, "wrote " + item)
@@ -21,7 +21,7 @@ def write_file():
 
 
 def read_file():
-    with open(FILE_NAME) as file:
+    with open(FILE_NAME, encoding="utf-8") as file:
         for number, line in enumerate(file, start=1):
             show(number, "read " + line.strip())
             time.sleep(0.1)
