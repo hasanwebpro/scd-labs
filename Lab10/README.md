@@ -30,5 +30,5 @@ The full details are in the [project README](uit-student-portal/README.md).
 ## Files
 
 - `Lab10 - 23FA-040-SE.pdf`: the lab manual.
-- `Lab10 - 23FA-040-SE.docx`: the Word version, for adding the date and screenshots.
+- `Lab10 - 23FA-040-SE.docx`: the Word version, for adding the date.
 - `uit-student-portal/`: the complete project code.
