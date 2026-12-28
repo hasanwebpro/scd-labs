@@ -1,26 +1,24 @@
-"""Task 3 (first part): pausing threads with sleep()."""
+# Task 3: pause threads with sleep()
 import threading
 import time
 
-RUN_TIME = 1.5  # seconds
-prints = {"A": 0, "B": 0}
+RUN_TIME = 1.5  # both threads run for 1.5 seconds
 
 
-def tick(name, delay, start):
-    while time.perf_counter() - start < RUN_TIME:
-        prints[name] += 1
-        elapsed = time.perf_counter() - start
-        # \n is inside the text so two outputs do not join on one line
-        print(f"{elapsed:4.1f}s  Thread {name} (sleeps {delay}s)\n", end="")
+def print_name(name, delay):
+    count = 0
+    end_time = time.time() + RUN_TIME
+    while time.time() < end_time:
+        count += 1
+        print(f"Thread {name} - print {count}\n", end="")
         time.sleep(delay)
 
 
 if __name__ == "__main__":
-    start = time.perf_counter()
-    a = threading.Thread(target=tick, args=("A", 0.1, start))
-    b = threading.Thread(target=tick, args=("B", 0.3, start))
-    a.start()
-    b.start()
-    a.join()
-    b.join()
-    print(f"A printed {prints['A']} times, B printed {prints['B']} times")
+    thread_a = threading.Thread(target=print_name, args=("A", 0.1))
+    thread_b = threading.Thread(target=print_name, args=("B", 0.3))
+
+    thread_a.start()
+    thread_b.start()
+    thread_a.join()
+    thread_b.join()

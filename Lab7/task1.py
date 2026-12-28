@@ -1,21 +1,25 @@
-"""Task 1: two threads printing messages at the same time."""
+# Task 1: two threads that print messages together
 import threading
 import time
 
 
-def say_hello(sender, times=5):
-    for count in range(1, times + 1):
-        # \n is inside the text so two outputs do not join on one line
-        print(f"Hello from {sender} (message {count})\n", end="")
-        time.sleep(0.1)  # a short wait gives the other thread a turn
+def say_hello(name):
+    for number in range(1, 6):
+        # \n is written inside the text so two lines never join together
+        print(f"Hello from {name} ({number})\n", end="")
+        time.sleep(0.1)  # wait a little so the other thread gets a turn
 
 
 if __name__ == "__main__":
-    threads = [threading.Thread(target=say_hello, args=(letter,)) for letter in "AB"]
+    # Create the two threads
+    thread_a = threading.Thread(target=say_hello, args=("A",))
+    thread_b = threading.Thread(target=say_hello, args=("B",))
 
-    for t in threads:
-        t.start()
-    for t in threads:
-        t.join()
+    # Start both threads
+    thread_a.start()
+    thread_b.start()
 
-    print("Both threads have finished.")
+    # Wait until both threads are finished
+    thread_a.join()
+    thread_b.join()
+    print("Both threads are finished")

@@ -1,47 +1,25 @@
-"""Task 5 (self study): sharing one counter between processes."""
+# Task 5: share one counter between two processes
 import multiprocessing
-import threading
-
-STEPS = 100_000
-counter = 0  # ordinary global variable
-thread_lock = threading.Lock()
 
 
-def add_with_thread():
-    global counter
-    for _ in range(STEPS):
-        with thread_lock:
-            counter += 1
-
-
-def add_without_sharing():
-    global counter
-    for _ in range(STEPS):
-        counter += 1  # changes only this process's own copy
-
-
-def add_with_sharing(shared):
-    for _ in range(STEPS):
-        with shared.get_lock():  # one process at a time
-            shared.value += 1
-
-
-def run_two(worker_class, target, args=()):
-    workers = [worker_class(target=target, args=args) for _ in range(2)]
-    for w in workers:
-        w.start()
-    for w in workers:
-        w.join()
+def add_numbers(counter):
+    for i in range(100_000):
+        # The lock lets only one process change the counter at a time
+        with counter.get_lock():
+            counter.value += 1
 
 
 if __name__ == "__main__":
-    run_two(threading.Thread, add_with_thread)
-    print("Threads, global variable     :", counter)
+    # Value keeps the number in memory that both processes can use
+    # "i" means integer, and 0 is the starting value
+    counter = multiprocessing.Value("i", 0)
 
-    counter = 0
-    run_two(multiprocessing.Process, add_without_sharing)
-    print("Processes, global variable   :", counter)
+    process_1 = multiprocessing.Process(target=add_numbers, args=(counter,))
+    process_2 = multiprocessing.Process(target=add_numbers, args=(counter,))
 
-    shared_counter = multiprocessing.Value("i", 0)
-    run_two(multiprocessing.Process, add_with_sharing, (shared_counter,))
-    print("Processes, shared Value      :", shared_counter.value)
+    process_1.start()
+    process_2.start()
+    process_1.join()
+    process_2.join()
+
+    print("Process counter:", counter.value)

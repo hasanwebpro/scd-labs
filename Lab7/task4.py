@@ -1,32 +1,33 @@
-"""Task 4: the same CPU work in 2 threads and in 2 processes."""
+# Task 4: compare the time of 2 threads and 2 processes
 import multiprocessing
 import threading
 import time
 
-LIMIT = 5_000_000
 
-
-def count_up():
-    number = 0
-    while number < LIMIT:
-        number += 1
-
-
-def time_two(worker_class):
-    """Run count_up in two workers and return the seconds taken."""
-    workers = [worker_class(target=count_up) for _ in range(2)]
-    start = time.perf_counter()
-    for w in workers:
-        w.start()
-    for w in workers:
-        w.join()
-    return time.perf_counter() - start
+def count():
+    # Add the numbers from 1 to 5 million without printing
+    total = 0
+    for number in range(1, 5_000_001):
+        total += number
 
 
 if __name__ == "__main__":
-    thread_time = time_two(threading.Thread)
-    process_time = time_two(multiprocessing.Process)
+    # Run the loop in 2 threads
+    start = time.time()
+    thread_1 = threading.Thread(target=count)
+    thread_2 = threading.Thread(target=count)
+    thread_1.start()
+    thread_2.start()
+    thread_1.join()
+    thread_2.join()
+    print("Time of 2 threads:  ", round(time.time() - start, 3), "seconds")
 
-    print(f"2 threads  : {thread_time:.3f} seconds")
-    print(f"2 processes: {process_time:.3f} seconds")
-    print(f"Threads took {thread_time / process_time:.2f} times as long as processes")
+    # Run the loop in 2 processes
+    start = time.time()
+    process_1 = multiprocessing.Process(target=count)
+    process_2 = multiprocessing.Process(target=count)
+    process_1.start()
+    process_2.start()
+    process_1.join()
+    process_2.join()
+    print("Time of 2 processes:", round(time.time() - start, 3), "seconds")
