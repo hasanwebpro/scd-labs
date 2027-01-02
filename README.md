@@ -17,4 +17,10 @@ Lab work for CSE-301, Software Construction and Development.
 | [Lab 11](Lab-11-Git-and-GitHub) | Git and GitHub |
 | [Lab 12](Lab-12-Smart-Timetable-Generator) | Open-ended lab: smart timetable generator |
 
-All lab manuals in one PDF: [Compiled Lab](Compiled-Lab/Compiled-Lab-Manual.pdf)
+## Project
+
+[Penu](Project-Penu) is the course project, an online shopping website. It was made in its own repository, [hasanwebpro/penu](https://github.com/hasanwebpro/penu), and is copied here.
+
+## All labs in one PDF
+
+[Compiled Lab](Compiled-Lab/Compiled-Lab-Manual.pdf) has the title page of each lab and then its solution.
