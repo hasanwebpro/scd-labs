@@ -4,9 +4,9 @@ import time
 
 
 def say_hello(name):
-    for number in range(1, 6):
+    for _ in range(5):
         # \n is written inside the text so two lines never join together
-        print(f"Hello from {name} ({number})\n", end="")
+        print(f"Hello from {name}\n", end="")
         time.sleep(0.1)  # wait a little so the other thread gets a turn
 
 
