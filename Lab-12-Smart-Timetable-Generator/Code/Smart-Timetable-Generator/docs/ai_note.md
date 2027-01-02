@@ -21,7 +21,7 @@ The application does not use an AI API. The user gives the prompt to the AI tool
 | Understand the request and suggest a change | AI tool |
 | Make the first timetable | The application (`scheduler.py`) |
 | Read the answer and refuse a wrong format | The application (`ai_assistant.py`) |
-| Check all conflicts | The application (`timetable.py`) |
+| Check all conflicts | The application (`conflict_checker.py`) |
 | Accept the change | The user |
 
 The suggestion is tried on a copy. The real timetable stays the same until the user applies it. If there is a conflict, the Apply button stays off.
@@ -89,7 +89,7 @@ Sections:
 {"name": "SE-B", "size": 30}
 
 Days: Monday, Tuesday, Wednesday, Thursday, Friday
-Time slots: 09:00-10:00, 10:00-11:00, 11:00-12:00, 12:00-13:00
+Times: 09:00-10:00, 10:00-11:00, 11:00-12:00, 12:00-13:00
 
 Rules: an instructor, room or section cannot have two classes
 at one time. The instructor must be available. The room must

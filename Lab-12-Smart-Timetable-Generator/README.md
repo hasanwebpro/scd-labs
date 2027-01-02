@@ -9,8 +9,8 @@ Design, build and test an application that generates and edits a weekly timetabl
 
 ## What was made
 
-- Requirements, use case diagram, class diagram, data design and flowchart.
-- A desktop application in Python with Tkinter.
+- Use case diagram, class diagram and flowchart, made with the Booch method and drawn in Lucidchart.
+- A web application in Python, HTML, CSS and JavaScript.
 - Unit tests and static analysis reports.
 - An AI Timetable Assistant whose suggestions are checked before they are applied.
 
