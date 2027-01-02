@@ -1,5 +1,4 @@
 """Instructor class."""
-
 from dataclasses import dataclass
 
 
@@ -8,7 +7,10 @@ class Instructor:
     instructor_id: str
     name: str
     courses: list  # codes of the courses this instructor can teach
-    available: dict  # free time slots of each day, {"Monday": ["09:00-10:00"]}
+    available: list  # TimeSlot objects when the instructor is free
 
-    def is_free(self, day, slot):
-        return slot in self.available.get(day, [])
+    def is_available(self, slot):
+        return slot in self.available
+
+    def can_teach(self, course):
+        return course.code in self.courses

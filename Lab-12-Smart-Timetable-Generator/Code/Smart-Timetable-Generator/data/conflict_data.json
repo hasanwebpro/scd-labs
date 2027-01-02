@@ -6,7 +6,7 @@
     "Thursday",
     "Friday"
   ],
-  "slots": [
+  "times": [
     "09:00-10:00",
     "10:00-11:00",
     "11:00-12:00",
@@ -212,84 +212,84 @@
       "instructor_id": "I-01",
       "room_no": "Lab-1",
       "day": "Monday",
-      "slot": "09:00-10:00"
+      "time": "09:00-10:00"
     },
     {
       "course_code": "DBS-LAB",
       "instructor_id": "I-03",
       "room_no": "Lab-1",
       "day": "Monday",
-      "slot": "10:00-11:00"
+      "time": "10:00-11:00"
     },
     {
       "course_code": "SCD",
       "instructor_id": "I-01",
       "room_no": "R-102",
       "day": "Tuesday",
-      "slot": "09:00-10:00"
+      "time": "09:00-10:00"
     },
     {
       "course_code": "SCD",
       "instructor_id": "I-01",
       "room_no": "R-101",
       "day": "Wednesday",
-      "slot": "09:00-10:00"
+      "time": "09:00-10:00"
     },
     {
       "course_code": "COAL",
       "instructor_id": "I-02",
       "room_no": "R-102",
       "day": "Thursday",
-      "slot": "09:00-10:00"
+      "time": "09:00-10:00"
     },
     {
       "course_code": "COAL",
       "instructor_id": "I-02",
       "room_no": "R-102",
       "day": "Wednesday",
-      "slot": "09:00-10:00"
+      "time": "09:00-10:00"
     },
     {
       "course_code": "SPM",
       "instructor_id": "I-03",
       "room_no": "R-101",
       "day": "Friday",
-      "slot": "09:00-10:00"
+      "time": "09:00-10:00"
     },
     {
       "course_code": "SPM",
       "instructor_id": "I-03",
       "room_no": "R-101",
       "day": "Monday",
-      "slot": "11:00-12:00"
+      "time": "11:00-12:00"
     },
     {
       "course_code": "OS",
       "instructor_id": "I-02",
       "room_no": "R-101",
       "day": "Thursday",
-      "slot": "09:00-10:00"
+      "time": "09:00-10:00"
     },
     {
       "course_code": "OS",
       "instructor_id": "I-02",
       "room_no": "R-101",
       "day": "Tuesday",
-      "slot": "10:00-11:00"
+      "time": "10:00-11:00"
     },
     {
       "course_code": "DBS",
       "instructor_id": "I-03",
       "room_no": "R-101",
       "day": "Friday",
-      "slot": "10:00-11:00"
+      "time": "10:00-11:00"
     },
     {
       "course_code": "DBS",
       "instructor_id": "I-03",
       "room_no": "R-101",
       "day": "Monday",
-      "slot": "12:00-13:00"
+      "time": "12:00-13:00"
     }
   ]
 }

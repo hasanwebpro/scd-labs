@@ -1,87 +1,99 @@
-"""Saves, loads and exports the timetable."""
-
+"""Saves and opens the data, and makes the CSV file."""
 import csv
+import io
 import json
 from dataclasses import asdict
 
 from classroom import Classroom
 from course import Course, Section
 from instructor import Instructor
-from timetable import ClassEntry, Timetable
-from university_data import UniversityData
+from time_slot import TimeSlot
+from timetable import ScheduleEntry
+from university import University
 
 
-def save_file(path, data, timetable):
-    """Save everything in a JSON file, only if there is no conflict."""
-    if timetable.classes and timetable.find_conflicts(data):
-        raise ValueError("The timetable has conflicts, so it was not saved.")
-    content = {
-        "days": data.days,
-        "slots": data.slots,
-        "sections": [asdict(item) for item in data.sections.values()],
-        "instructors": [asdict(item) for item in data.instructors.values()],
-        "rooms": [asdict(item) for item in data.rooms.values()],
-        "courses": [asdict(item) for item in data.courses.values()],
-        "timetable": [asdict(item) for item in timetable.classes],
+def instructor_to_dict(instructor):
+    """Group the free times by day: {"Monday": ["09:00-10:00"]}."""
+    available = {}
+    for slot in instructor.available:
+        available.setdefault(slot.day, []).append(slot.time)
+    return {"instructor_id": instructor.instructor_id, "name": instructor.name,
+            "courses": instructor.courses, "available": available}
+
+
+def instructor_from_dict(item):
+    slots = [TimeSlot.read(day, time)
+             for day, times in item["available"].items() for time in times]
+    return Instructor(item["instructor_id"], item["name"],
+                      list(item["courses"]), slots)
+
+
+def entry_to_dict(entry):
+    return {"course_code": entry.course_code,
+            "instructor_id": entry.instructor_id, "room_no": entry.room_no,
+            "day": entry.slot.day, "time": entry.slot.time}
+
+
+def entry_from_dict(item):
+    return ScheduleEntry(item["course_code"], item["instructor_id"],
+                         item["room_no"],
+                         TimeSlot.read(item["day"], item["time"]))
+
+
+def university_to_dict(university):
+    return {
+        "days": university.days,
+        "times": university.times,
+        "sections": [asdict(item) for item in university.sections.values()],
+        "instructors": [instructor_to_dict(item)
+                        for item in university.instructors.values()],
+        "rooms": [asdict(item) for item in university.rooms.values()],
+        "courses": [asdict(item) for item in university.courses.values()],
+        "timetable": [entry_to_dict(entry)
+                      for entry in university.timetable.entries],
     }
+
+
+def save_file(path, university):
     with open(path, "w", encoding="utf-8") as file:
-        json.dump(content, file, indent=2)
+        json.dump(university_to_dict(university), file, indent=2)
 
 
 def load_file(path):
-    """Read a JSON file and return the data and the timetable."""
+    """Read a JSON file and return a University object."""
     try:
         with open(path, encoding="utf-8") as file:
             content = json.load(file)
-        data = UniversityData()
-        data.set_slots(content["days"], content["slots"])
+        university = University()
+        university.set_slots(content["days"], content["times"])
         for item in content["sections"]:
-            data.save_section(Section(**item))
+            university.save_section(Section(**item))
         for item in content["instructors"]:
-            data.save_instructor(Instructor(**item))
+            university.save_instructor(instructor_from_dict(item))
         for item in content["rooms"]:
-            data.save_room(Classroom(**item))
+            university.save_room(Classroom(**item))
         for item in content["courses"]:
-            data.save_course(Course(**item))
-        classes = [ClassEntry(**item) for item in content["timetable"]]
-    except (
-        KeyError,
-        TypeError,
-        AttributeError,
-        json.JSONDecodeError,
-    ) as error:
+            university.save_course(Course(**item))
+        for item in content["timetable"]:
+            university.timetable.add_entry(entry_from_dict(item))
+    except (KeyError, TypeError, AttributeError, UnicodeDecodeError,
+            json.JSONDecodeError) as error:
         raise ValueError("This is not a correct timetable file.") from error
-    return data, Timetable(classes)
+    return university
 
 
-def export_csv(path, data, timetable):
-    """Export the timetable to a CSV file that opens in Excel."""
-    if timetable.find_conflicts(data):
-        raise ValueError(
-            "The timetable has conflicts, so it was not exported."
-        )
-    ordered = sorted(
-        timetable.classes,
-        key=lambda entry: (
-            data.days.index(entry.day),
-            data.slots.index(entry.slot),
-        ),
-    )
-    with open(path, "w", newline="", encoding="utf-8-sig") as file:
-        writer = csv.writer(file)
-        writer.writerow(
-            ["Day", "Time", "Course", "Title", "Instructor", "Room", "Section"]
-        )
-        for entry in ordered:
-            course = data.courses[entry.course_code]
-            writer.writerow(
-                [
-                    entry.day,
-                    entry.slot,
-                    course.code,
-                    course.title,
-                    data.instructors[entry.instructor_id].name,
-                    entry.room_no,
-                    course.section,
-                ]
-            )
+def make_csv(university):
+    """Return the timetable as CSV text that opens in Excel."""
+    slots = university.all_slots()
+    text = io.StringIO()
+    writer = csv.writer(text)
+    writer.writerow(["Day", "Time", "Course", "Title", "Instructor", "Room",
+                     "Section"])
+    for entry in sorted(university.timetable.entries,
+                        key=lambda item: slots.index(item.slot)):
+        course = university.courses[entry.course_code]
+        writer.writerow([entry.slot.day, entry.slot.time, course.code,
+                         course.title,
+                         university.instructors[entry.instructor_id].name,
+                         entry.room_no, course.section])
+    return text.getvalue()

@@ -1,80 +1,67 @@
-"""Makes a weekly timetable automatically."""
+"""Scheduler class. It makes the weekly timetable automatically."""
+from timetable import ScheduleEntry, Timetable
 
-from timetable import ClassEntry, Timetable, check_clash, check_class
-
-MAX_STEPS = 100000  # stop the search if it becomes too long
+MAX_STEPS = 50000  # stop the search if it becomes too long
 
 
 class Scheduler:
-    def __init__(self, data):
-        self.data = data
+    def __init__(self, university, checker):
+        self.university = university
+        self.checker = checker
         self.steps = 0
 
     def generate(self):
         """Return a timetable without conflicts."""
-        if not self.data.courses:
+        courses = self.university.courses.values()
+        if not courses:
             raise ValueError("Add a course before generating the timetable.")
-        # A course with 2 weekly classes is placed 2 times.
-        # Laboratory courses come first, because they have fewer rooms.
+        # A course with 2 classes in a week is placed 2 times.
+        # Lab courses come first, because they have fewer rooms.
         waiting = []
-        for course in sorted(
-            self.data.courses.values(), key=lambda course: not course.needs_lab
-        ):
+        for course in sorted(courses, key=lambda item: not item.needs_lab):
             waiting += [course] * course.sessions
 
         timetable = Timetable()
         self.steps = 0
         if not self.place(waiting, timetable):
-            raise ValueError(
-                "No timetable was found for this data. Add more "
-                "rooms, time slots or instructor availability."
-            )
+            raise ValueError("No timetable was found for this data. Add more "
+                             "rooms, times or free slots of the instructors.")
         return timetable
 
     def place(self, waiting, timetable):
         """Place the first waiting course, then the remaining courses."""
         if not waiting:
             return True  # every class has a place
-        course = waiting[0]
-        for entry in self.possible_classes(course, timetable):
+        for entry in self.possible_entries(waiting[0], timetable):
             self.steps += 1
             if self.steps > MAX_STEPS:
                 return False
             if self.fits(entry, timetable):
-                timetable.classes.append(entry)
+                timetable.add_entry(entry)
                 if self.place(waiting[1:], timetable):
                     return True
-                timetable.classes.pop()  # go back and try another place
+                timetable.remove_last()  # go back and try another place
         return False
 
-    def possible_classes(self, course, timetable):
-        """List every day, slot and room for a course, best day first."""
-
-        def busy(day):
+    def possible_entries(self, course, timetable):
+        """List every slot and room for a course, the best day first."""
+        def busy(slot):
             # Days with the same course or many classes are tried later
-            today = [entry for entry in timetable.classes if entry.day == day]
-            same = [
-                entry for entry in today if entry.course_code == course.code
-            ]
-            section = [
-                entry
-                for entry in today
-                if course.section
-                == self.data.courses[entry.course_code].section
-            ]
+            today = [entry for entry in timetable.entries
+                     if entry.slot.day == slot.day]
+            same = [entry for entry in today
+                    if entry.course_code == course.code]
+            section = [entry for entry in today if course.section
+                       == self.university.section_of(entry).name]
             return len(same), len(section)
 
-        return [
-            ClassEntry(course.code, course.instructor_id, room, day, slot)
-            for day in sorted(self.data.days, key=busy)
-            for slot in self.data.slots
-            for room in self.data.rooms
-        ]
+        return [ScheduleEntry(course.code, course.instructor_id, room, slot)
+                for slot in sorted(self.university.all_slots(), key=busy)
+                for room in self.university.rooms]
 
     def fits(self, entry, timetable):
-        """Check a new class with the classes that are already placed."""
-        if check_class(entry, self.data):
+        """Check a new entry with the entries that are already placed."""
+        if self.checker.check_entry(entry):
             return False
-        return not any(
-            check_clash(entry, other, self.data) for other in timetable.classes
-        )
+        return not any(self.checker.check_clash(entry, other)
+                       for other in timetable.entries)
