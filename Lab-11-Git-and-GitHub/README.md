@@ -10,7 +10,6 @@ Create and manage a structured repository with Git and GitHub.
 ## Tasks
 
 - **Task 1:** one repository for all labs, with a folder for each lab.
-- **Practice:** the "Using GitHub" guide, with clone, branch, commit, push, pull and merge.
 
 ## Files
 
