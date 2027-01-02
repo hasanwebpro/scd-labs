@@ -41,7 +41,7 @@ def check_class(entry, data):
     problems = []
     if course.code not in instructor.courses:
         problems.append(
-            f"{name}: {instructor.name} is not assigned to this " "course."
+            f"{name}: {instructor.name} is not assigned to this course."
         )
     if not instructor.is_free(entry.day, entry.slot):
         problems.append(f"{name}: {instructor.name} is not available.")

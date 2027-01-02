@@ -81,7 +81,7 @@ class TimetablePage(ttk.Frame):
         self.conflicts.pack_forget()
         if not self.app.timetable.classes:
             self.status.configure(
-                text="No timetable yet. Click Generate " "Timetable.",
+                text="No timetable yet. Click Generate Timetable.",
                 foreground="#555555",
             )
             return
