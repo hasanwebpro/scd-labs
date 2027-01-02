@@ -15,5 +15,6 @@ Lab work for CSE-301, Software Construction and Development.
 | [Lab 9](Lab-09-Test-Driven-Development) | Test-driven development |
 | [Lab 10](Lab-10-UIT-Student-Portal) | Project: UIT student portal |
 | [Lab 11](Lab-11-Git-and-GitHub) | Git and GitHub |
+| [Lab 12](Lab-12-Smart-Timetable-Generator) | Open-ended lab: smart timetable generator |
 
 All lab manuals in one PDF: [Compiled Lab](Compiled-Lab/Compiled-Lab-Manual.pdf)
