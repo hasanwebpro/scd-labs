@@ -1,0 +1,295 @@
+{
+  "days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+  ],
+  "slots": [
+    "09:00-10:00",
+    "10:00-11:00",
+    "11:00-12:00",
+    "12:00-13:00"
+  ],
+  "sections": [
+    {
+      "name": "SE-A",
+      "size": 45
+    },
+    {
+      "name": "SE-B",
+      "size": 30
+    }
+  ],
+  "instructors": [
+    {
+      "instructor_id": "I-01",
+      "name": "Ms. Sana Tariq",
+      "courses": [
+        "SCD",
+        "SCD-LAB"
+      ],
+      "available": {
+        "Monday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Tuesday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Wednesday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Thursday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ]
+      }
+    },
+    {
+      "instructor_id": "I-02",
+      "name": "Mr. Bilal Ahmed",
+      "courses": [
+        "COAL",
+        "OS",
+        "SPM"
+      ],
+      "available": {
+        "Monday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Tuesday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Wednesday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Thursday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Friday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ]
+      }
+    },
+    {
+      "instructor_id": "I-03",
+      "name": "Ms. Hira Khan",
+      "courses": [
+        "SPM",
+        "DBS",
+        "DBS-LAB"
+      ],
+      "available": {
+        "Monday": [
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Tuesday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ],
+        "Wednesday": [
+          "09:00-10:00",
+          "10:00-11:00"
+        ],
+        "Friday": [
+          "09:00-10:00",
+          "10:00-11:00",
+          "11:00-12:00",
+          "12:00-13:00"
+        ]
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "room_no": "R-101",
+      "capacity": 50,
+      "room_type": "Lecture Room"
+    },
+    {
+      "room_no": "R-102",
+      "capacity": 35,
+      "room_type": "Lecture Room"
+    },
+    {
+      "room_no": "Lab-1",
+      "capacity": 45,
+      "room_type": "Laboratory"
+    }
+  ],
+  "courses": [
+    {
+      "code": "SCD",
+      "title": "Software Construction and Development",
+      "sessions": 2,
+      "instructor_id": "I-01",
+      "section": "SE-A",
+      "needs_lab": false
+    },
+    {
+      "code": "SCD-LAB",
+      "title": "Software Construction Lab",
+      "sessions": 1,
+      "instructor_id": "I-01",
+      "section": "SE-A",
+      "needs_lab": true
+    },
+    {
+      "code": "COAL",
+      "title": "Computer Organization and Assembly Language",
+      "sessions": 2,
+      "instructor_id": "I-02",
+      "section": "SE-B",
+      "needs_lab": false
+    },
+    {
+      "code": "SPM",
+      "title": "Software Project Management",
+      "sessions": 2,
+      "instructor_id": "I-03",
+      "section": "SE-A",
+      "needs_lab": false
+    },
+    {
+      "code": "OS",
+      "title": "Operating Systems",
+      "sessions": 2,
+      "instructor_id": "I-02",
+      "section": "SE-A",
+      "needs_lab": false
+    },
+    {
+      "code": "DBS",
+      "title": "Database Systems",
+      "sessions": 2,
+      "instructor_id": "I-03",
+      "section": "SE-B",
+      "needs_lab": false
+    },
+    {
+      "code": "DBS-LAB",
+      "title": "Database Systems Lab",
+      "sessions": 1,
+      "instructor_id": "I-03",
+      "section": "SE-B",
+      "needs_lab": true
+    }
+  ],
+  "timetable": [
+    {
+      "course_code": "SCD-LAB",
+      "instructor_id": "I-01",
+      "room_no": "Lab-1",
+      "day": "Monday",
+      "slot": "09:00-10:00"
+    },
+    {
+      "course_code": "DBS-LAB",
+      "instructor_id": "I-03",
+      "room_no": "Lab-1",
+      "day": "Monday",
+      "slot": "10:00-11:00"
+    },
+    {
+      "course_code": "SCD",
+      "instructor_id": "I-01",
+      "room_no": "R-102",
+      "day": "Tuesday",
+      "slot": "09:00-10:00"
+    },
+    {
+      "course_code": "SCD",
+      "instructor_id": "I-01",
+      "room_no": "R-101",
+      "day": "Wednesday",
+      "slot": "09:00-10:00"
+    },
+    {
+      "course_code": "COAL",
+      "instructor_id": "I-02",
+      "room_no": "R-102",
+      "day": "Thursday",
+      "slot": "09:00-10:00"
+    },
+    {
+      "course_code": "COAL",
+      "instructor_id": "I-02",
+      "room_no": "R-102",
+      "day": "Wednesday",
+      "slot": "09:00-10:00"
+    },
+    {
+      "course_code": "SPM",
+      "instructor_id": "I-03",
+      "room_no": "R-101",
+      "day": "Friday",
+      "slot": "09:00-10:00"
+    },
+    {
+      "course_code": "SPM",
+      "instructor_id": "I-03",
+      "room_no": "R-101",
+      "day": "Monday",
+      "slot": "11:00-12:00"
+    },
+    {
+      "course_code": "OS",
+      "instructor_id": "I-02",
+      "room_no": "R-101",
+      "day": "Thursday",
+      "slot": "09:00-10:00"
+    },
+    {
+      "course_code": "OS",
+      "instructor_id": "I-02",
+      "room_no": "R-101",
+      "day": "Tuesday",
+      "slot": "10:00-11:00"
+    },
+    {
+      "course_code": "DBS",
+      "instructor_id": "I-03",
+      "room_no": "R-101",
+      "day": "Friday",
+      "slot": "10:00-11:00"
+    },
+    {
+      "course_code": "DBS",
+      "instructor_id": "I-03",
+      "room_no": "R-101",
+      "day": "Monday",
+      "slot": "12:00-13:00"
+    }
+  ]
+}
