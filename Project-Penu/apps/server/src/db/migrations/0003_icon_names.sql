@@ -1,0 +1,1 @@
+ALTER TABLE `categories` MODIFY COLUMN `icon` varchar(16) NOT NULL DEFAULT 'shopping-bag';

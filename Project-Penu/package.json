@@ -1,0 +1,33 @@
+{
+  "name": "temo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Temo - a Temu clone (university GenAI replication assignment)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "npm install && npm run db:start && npm run db:reset",
+    "dev": "concurrently -n server,web -c yellow,cyan \"npm run dev -w @temo/server\" \"npm run dev -w @temo/web\"",
+    "build": "npm run build -w @temo/web",
+    "start": "npm run start -w @temo/server",
+    "db:start": "node database/mysql.mjs start",
+    "db:stop": "node database/mysql.mjs stop",
+    "db:migrate": "npm run db:migrate -w @temo/server",
+    "db:seed": "npm run db:seed -w @temo/server",
+    "db:reset": "npm run db:reset -w @temo/server",
+    "import:check": "npm run import:check -w @temo/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test -w @temo/server",
+    "test:launcher": "node --test launcher/tests/*.test.mjs",
+    "test:e2e": "npm run test:e2e -w @temo/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  }
+}

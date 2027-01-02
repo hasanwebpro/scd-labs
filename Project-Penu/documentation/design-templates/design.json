@@ -1,0 +1,1363 @@
+{
+ "header": {
+  "student": "Syed Hassan Bukhari (23FA-040-SE)",
+  "date": "2026-12-20",
+  "program": "Temu Clone (Penu)",
+  "programNumber": "1",
+  "instructor": "",
+  "language": "TypeScript"
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "Home page with banners, deals and recommended products"
+  },
+  {
+   "id": "R2",
+   "text": "Browse categories and product listings"
+  },
+  {
+   "id": "R3",
+   "text": "Product page with options, price, stock and reviews"
+  },
+  {
+   "id": "R4",
+   "text": "Search with suggestions, sorting and filters"
+  },
+  {
+   "id": "R5",
+   "text": "Register, sign in, sign out, change password"
+  },
+  {
+   "id": "R6",
+   "text": "Cart for guests and signed-in shoppers, merged at sign-in"
+  },
+  {
+   "id": "R7",
+   "text": "Wishlist"
+  },
+  {
+   "id": "R8",
+   "text": "Checkout with address, shipping, coupon and payment"
+  },
+  {
+   "id": "R9",
+   "text": "Order history, tracking, cancel and confirm receipt"
+  },
+  {
+   "id": "R10",
+   "text": "Returns and refunds within 90 days"
+  },
+  {
+   "id": "R11",
+   "text": "Profile and saved addresses"
+  },
+  {
+   "id": "R12",
+   "text": "Admin dashboard and product management"
+  },
+  {
+   "id": "R13",
+   "text": "Seller product management: create, edit, stock, price"
+  },
+  {
+   "id": "R14",
+   "text": "Coupons, flash deals and banners"
+  },
+  {
+   "id": "R15",
+   "text": "Verified product reviews"
+  },
+  {
+   "id": "R16",
+   "text": "Support tickets"
+  },
+  {
+   "id": "R17",
+   "text": "Security: hashed passwords, sessions, roles, request checks"
+  },
+  {
+   "id": "R18",
+   "text": "Data kept in a relational database with correct stock"
+  },
+  {
+   "id": "R19",
+   "text": "Only free tools that run on one PC"
+  },
+  {
+   "id": "R20",
+   "text": "Usable on phone and desktop, with basic accessibility"
+  },
+  {
+   "id": "R21",
+   "text": "Use MySQL, a real database server that Temu also uses"
+  }
+ ],
+ "scenarios": [
+  {
+   "number": "1",
+   "userObjective": "Find a product",
+   "scenarioObjective": "R1, R2, R4, R20: browse, search, filter; empty and wrong input",
+   "steps": [
+    {
+     "source": "Shopper",
+     "step": "1",
+     "action": "Opens the home page on a phone or desktop",
+     "comments": "Banners, deals, recommended products (R1, R20)"
+    },
+    {
+     "source": "Shopper",
+     "step": "2",
+     "action": "Opens a category or types a search word",
+     "comments": "Suggestions appear while typing (R2, R4)"
+    },
+    {
+     "source": "System",
+     "step": "3",
+     "action": "Returns matching products, 24 per page",
+     "comments": "MySQL FULLTEXT search"
+    },
+    {
+     "source": "Shopper",
+     "step": "4",
+     "action": "Sorts and filters by price, rating, free shipping, sale",
+     "comments": "A filter sent as \"false\" counts as off (R4)"
+    },
+    {
+     "source": "System",
+     "step": "5",
+     "action": "Shows \"no results\" for a word that matches nothing",
+     "comments": "Error case, not a failure"
+    }
+   ]
+  },
+  {
+   "number": "2",
+   "userObjective": "Choose a product and keep it",
+   "scenarioObjective": "R3, R6, R7: product page, wishlist, cart; stock and guest errors",
+   "steps": [
+    {
+     "source": "Shopper",
+     "step": "1",
+     "action": "Opens a product and picks options",
+     "comments": "Price, stock and reviews shown (R3)"
+    },
+    {
+     "source": "Shopper",
+     "step": "2",
+     "action": "Adds it to the cart as a guest",
+     "comments": "Guest cart kept in the browser (R6)"
+    },
+    {
+     "source": "Shopper",
+     "step": "3",
+     "action": "Adds it to the wishlist as a guest",
+     "comments": "System asks the guest to sign in (R7)"
+    },
+    {
+     "source": "System",
+     "step": "4",
+     "action": "Refuses a quantity above the stock",
+     "comments": "Message: \"Only N left in stock\""
+    },
+    {
+     "source": "System",
+     "step": "5",
+     "action": "Drops broken entries from a stored guest cart",
+     "comments": "CartLines.fromUnknown (R6)"
+    }
+   ]
+  },
+  {
+   "number": "3",
+   "userObjective": "Have an account",
+   "scenarioObjective": "R5, R11, R17: register, sign in, profile; wrong password and forged requests",
+   "steps": [
+    {
+     "source": "Shopper",
+     "step": "1",
+     "action": "Registers with name, email and password",
+     "comments": "Password stored only as a bcrypt hash (R5, R17)"
+    },
+    {
+     "source": "System",
+     "step": "2",
+     "action": "Signs the shopper in and merges the guest cart",
+     "comments": "Session cookie is HttpOnly"
+    },
+    {
+     "source": "Shopper",
+     "step": "3",
+     "action": "Signs in with a wrong password",
+     "comments": "Same message for unknown email and wrong password"
+    },
+    {
+     "source": "Shopper",
+     "step": "4",
+     "action": "Edits profile and saved addresses",
+     "comments": "R11"
+    },
+    {
+     "source": "System",
+     "step": "5",
+     "action": "Rejects a change request without the client header",
+     "comments": "Cross-site request protection (R17)"
+    }
+   ]
+  },
+  {
+   "number": "4",
+   "userObjective": "Buy the cart",
+   "scenarioObjective": "R8, R18, R19: checkout and payment; declined card and sold-out item",
+   "steps": [
+    {
+     "source": "Shopper",
+     "step": "1",
+     "action": "Chooses address, shipping method and coupon",
+     "comments": "Server computes every price (R8)"
+    },
+    {
+     "source": "System",
+     "step": "2",
+     "action": "Creates the order and reserves stock in one transaction",
+     "comments": "R18"
+    },
+    {
+     "source": "Shopper",
+     "step": "3",
+     "action": "Pays by test card, cash on delivery or store credit",
+     "comments": "No real money or payment account (R19)"
+    },
+    {
+     "source": "System",
+     "step": "4",
+     "action": "Reports a declined card and keeps the order unpaid",
+     "comments": "Shopper may retry within 30 minutes"
+    },
+    {
+     "source": "System",
+     "step": "5",
+     "action": "Stops checkout when an item is sold out",
+     "comments": "Nothing is reserved or charged"
+    }
+   ]
+  },
+  {
+   "number": "5",
+   "userObjective": "Follow an order",
+   "scenarioObjective": "R9: history, tracking, cancel, confirm receipt; invalid actions",
+   "steps": [
+    {
+     "source": "Shopper",
+     "step": "1",
+     "action": "Opens order history and tracking",
+     "comments": "One parcel per seller"
+    },
+    {
+     "source": "Shopper",
+     "step": "2",
+     "action": "Cancels before anything ships",
+     "comments": "Stock, coupon and money are returned"
+    },
+    {
+     "source": "System",
+     "step": "3",
+     "action": "Refuses to cancel a shipped order",
+     "comments": "NOT_CANCELLABLE"
+    },
+    {
+     "source": "Shopper",
+     "step": "4",
+     "action": "Confirms receipt of a shipped parcel",
+     "comments": "Order becomes DELIVERED"
+    },
+    {
+     "source": "Admin",
+     "step": "5",
+     "action": "Marks delivered while a parcel is unshipped",
+     "comments": "Refused: UNSHIPPED_PARCEL"
+    }
+   ]
+  },
+  {
+   "number": "6",
+   "userObjective": "Return goods and review them",
+   "scenarioObjective": "R10, R15, R16: return, refund, review, support; over-return and other users",
+   "steps": [
+    {
+     "source": "Shopper",
+     "step": "1",
+     "action": "Requests a return within 90 days",
+     "comments": "Only delivered items (R10)"
+    },
+    {
+     "source": "System",
+     "step": "2",
+     "action": "Refuses more units than were bought",
+     "comments": "Repeated lines are added up first"
+    },
+    {
+     "source": "Seller",
+     "step": "3",
+     "action": "Approves or rejects the return",
+     "comments": "Refund and restock on approval"
+    },
+    {
+     "source": "Shopper",
+     "step": "4",
+     "action": "Writes a review for a bought item",
+     "comments": "One review per order item (R15)"
+    },
+    {
+     "source": "Shopper",
+     "step": "5",
+     "action": "Opens a support ticket",
+     "comments": "Only the owner and staff can read it (R16)"
+    }
+   ]
+  },
+  {
+   "number": "7",
+   "userObjective": "Run the shop",
+   "scenarioObjective": "R12, R13, R14: admin and seller management; bad dates and missing role",
+   "steps": [
+    {
+     "source": "Seller",
+     "step": "1",
+     "action": "Creates and edits listings, stock and price",
+     "comments": "R13"
+    },
+    {
+     "source": "Admin",
+     "step": "2",
+     "action": "Reviews the dashboard, users, stores and orders",
+     "comments": "R12"
+    },
+    {
+     "source": "Admin",
+     "step": "3",
+     "action": "Creates, edits and removes any product",
+     "comments": "Same form and rules as sellers (R12)"
+    },
+    {
+     "source": "Admin",
+     "step": "4",
+     "action": "Creates coupons, flash deals and banners",
+     "comments": "R14"
+    },
+    {
+     "source": "System",
+     "step": "5",
+     "action": "Refuses a coupon that ends before it starts",
+     "comments": "R14"
+    },
+    {
+     "source": "System",
+     "step": "6",
+     "action": "Refuses admin pages to other roles",
+     "comments": "HTTP 403"
+    }
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "name": "AuthService",
+   "parents": "none",
+   "attributes": "users, sessions, hasher, tokens, clock",
+   "methods": [
+    {
+     "declaration": "register(input, userAgent): Session",
+     "specification": "R5, R17. Hashes the password; rejects a used email (409)."
+    },
+    {
+     "declaration": "login(input, userAgent): Session",
+     "specification": "R5. Rejects wrong credentials and suspended users (401/403)."
+    },
+    {
+     "declaration": "logout(tokenHash)",
+     "specification": "R5. Deletes the session."
+    },
+    {
+     "declaration": "changePassword(userId, tokenHash, input)",
+     "specification": "R5. Checks the current password, then ends other sessions."
+    }
+   ]
+  },
+  {
+   "name": "AccountService",
+   "parents": "none",
+   "attributes": "users, addresses, auth, uow",
+   "methods": [
+    {
+     "declaration": "updateProfile(userId, data)",
+     "specification": "R11. Changes name and phone."
+    },
+    {
+     "declaration": "addAddress(userId, input) / updateAddress / deleteAddress",
+     "specification": "R11. Only the owner's addresses; unknown id gives 404."
+    }
+   ]
+  },
+  {
+   "name": "CatalogService",
+   "parents": "none",
+   "attributes": "products, categories, sellers, deals, assembler, clock",
+   "methods": [
+    {
+     "declaration": "categoryTree()",
+     "specification": "R2. Categories with sub-categories."
+    },
+    {
+     "declaration": "search(query, userId): Paginated<ProductCard>",
+     "specification": "R2, R4. Filters, sorts and pages active products; 404 for an unknown store."
+    },
+    {
+     "declaration": "suggestions(prefix)",
+     "specification": "R4. Titles and popular searches."
+    },
+    {
+     "declaration": "productDetail(slugOrId, userId)",
+     "specification": "R3. Options, price, stock, rating; 404 if hidden."
+    }
+   ]
+  },
+  {
+   "name": "RecommendationService",
+   "parents": "none",
+   "attributes": "strategies: FeedStrategy[], products, assembler",
+   "methods": [
+    {
+     "declaration": "feed(request)",
+     "specification": "R1. First strategy that supports the request (personal, else trending)."
+    },
+    {
+     "declaration": "similar(productId, limit)",
+     "specification": "R1, R3. Related products."
+    }
+   ]
+  },
+  {
+   "name": "PromotionService",
+   "parents": "none",
+   "attributes": "banners, deals, coupons, catalog, clock",
+   "methods": [
+    {
+     "declaration": "home(userId)",
+     "specification": "R1. Banners, lightning deals and feed."
+    },
+    {
+     "declaration": "createBanner / createDeal(data)",
+     "specification": "R14. Admin only; validated by shared schemas."
+    }
+   ]
+  },
+  {
+   "name": "CouponService",
+   "parents": "none",
+   "attributes": "coupons, rules: CouponRule registry, history, clock",
+   "methods": [
+    {
+     "declaration": "evaluate(code, userId, amounts)",
+     "specification": "R14. Returns the discount or the reason it does not apply."
+    },
+    {
+     "declaration": "create(data) / update(id, data)",
+     "specification": "R14. Rejects endsAt not after startsAt."
+    }
+   ]
+  },
+  {
+   "name": "CartLines",
+   "parents": "none",
+   "attributes": "lines: {variantId, quantity}[] with unique variantId, 1 <= quantity <= 99",
+   "methods": [
+    {
+     "declaration": "static fromUnknown(value): CartLines",
+     "specification": "R6. Keeps valid entries of stored data, merges repeats, drops the rest."
+    },
+    {
+     "declaration": "add(variantId, quantity): CartLines",
+     "specification": "R6. New value; adds to an existing line, capped at 99."
+    },
+    {
+     "declaration": "setQuantity(variantId, quantity): CartLines",
+     "specification": "R6. Quantity below 1 removes the line."
+    },
+    {
+     "declaration": "remove(variantId): CartLines",
+     "specification": "R6. New value without that line."
+    }
+   ]
+  },
+  {
+   "name": "CartService",
+   "parents": "none",
+   "attributes": "cart, products, lines, pricing",
+   "methods": [
+    {
+     "declaration": "get(userId, shippingMethod, couponCode)",
+     "specification": "R6. Lines with current price, stock and totals."
+    },
+    {
+     "declaration": "add(userId, variantId, quantity)",
+     "specification": "R6. Throws OUT_OF_STOCK when stock is too low."
+    },
+    {
+     "declaration": "update(userId, itemId, data) / remove(userId, itemIds)",
+     "specification": "R6. Only the owner's lines."
+    },
+    {
+     "declaration": "merge(userId, items)",
+     "specification": "R6. Adds the guest cart at sign-in."
+    }
+   ]
+  },
+  {
+   "name": "WishlistService",
+   "parents": "none",
+   "attributes": "wishlist, products",
+   "methods": [
+    {
+     "declaration": "list / add / remove(userId, productId)",
+     "specification": "R7. Signed-in shoppers; adding twice changes nothing."
+    }
+   ]
+  },
+  {
+   "name": "CheckoutService",
+   "parents": "none",
+   "attributes": "cart, pricing, addresses, orders, coupons, inventory, payments, uow",
+   "methods": [
+    {
+     "declaration": "quote(userId, shippingMethod, couponCode)",
+     "specification": "R8. Prices the selected lines on the server."
+    },
+    {
+     "declaration": "placeOrder(userId, input)",
+     "specification": "R8, R18. See LST. Errors: EMPTY_CART, ITEM_UNAVAILABLE, COUPON_INVALID."
+    }
+   ]
+  },
+  {
+   "name": "PricingService",
+   "parents": "none",
+   "attributes": "shipping rates, coupons, clock, taxRateBps",
+   "methods": [
+    {
+     "declaration": "quote(userId, lines, method, couponCode)",
+     "specification": "R8. Subtotal, savings, discount, shipping, tax, total."
+    }
+   ]
+  },
+  {
+   "name": "InventoryService",
+   "parents": "none",
+   "attributes": "products, deals",
+   "methods": [
+    {
+     "declaration": "reserve(lines, orderId)",
+     "specification": "R18. Takes stock with a conditional update; throws if any line is short."
+    },
+    {
+     "declaration": "release(lines, reason, referenceId)",
+     "specification": "R18. Puts stock back after cancel or return."
+    }
+   ]
+  },
+  {
+   "name": "PaymentService",
+   "parents": "none",
+   "attributes": "orders, gateways: PaymentGateway registry, fulfillment, uow",
+   "methods": [
+    {
+     "declaration": "pay(orderId, userId, payment)",
+     "specification": "R8. Owner only; unpaid orders only."
+    },
+    {
+     "declaration": "refund(orderId, amount, destination, note)",
+     "specification": "R10. Never more than was paid."
+    }
+   ]
+  },
+  {
+   "name": "MockCardGateway",
+   "parents": "none",
+   "attributes": "clock",
+   "methods": [
+    {
+     "declaration": "charge(request) / refund(request)",
+     "specification": "R19. Test cards only; no network and no real money."
+    }
+   ]
+  },
+  {
+   "name": "OrderService",
+   "parents": "none",
+   "attributes": "orders, inventory, payments, coupons, uow",
+   "methods": [
+    {
+     "declaration": "listForUser(userId, tab, q, page) / detail(orderId, viewer)",
+     "specification": "R9. History and tracking; others get 403."
+    },
+    {
+     "declaration": "cancel(orderId, actor, reason)",
+     "specification": "R9. See LST."
+    },
+    {
+     "declaration": "expireUnpaid(maxAgeMinutes)",
+     "specification": "R9. Cancels unpaid orders and restocks."
+    }
+   ]
+  },
+  {
+   "name": "OrderStatusPolicy",
+   "parents": "none",
+   "attributes": "adminTransitions table",
+   "methods": [
+    {
+     "declaration": "deriveFromShipments(current, shipments)",
+     "specification": "R9. Order status from parcel statuses."
+    },
+    {
+     "declaration": "canCancel(status, shipments)",
+     "specification": "R9. True before anything has shipped."
+    }
+   ]
+  },
+  {
+   "name": "FulfillmentService",
+   "parents": "none",
+   "attributes": "orders, products, carrier, clock, uow",
+   "methods": [
+    {
+     "declaration": "ship(sellerId, shipmentId, carrierName) / advance(shipmentId)",
+     "specification": "R9. Moves a parcel one step and records the event."
+    },
+    {
+     "declaration": "confirmReceived(userId, orderId)",
+     "specification": "R9. Shipped parcels become DELIVERED."
+    },
+    {
+     "declaration": "deliverAll(orderId)",
+     "specification": "R9. Admin override; refused while a parcel is unshipped."
+    },
+    {
+     "declaration": "syncOrder(orderId)",
+     "specification": "R9. Re-derives order status; collects cash on delivery."
+    }
+   ]
+  },
+  {
+   "name": "ReturnService",
+   "parents": "none",
+   "attributes": "returns, orders, payments, inventory, clock, uow, windowDays",
+   "methods": [
+    {
+     "declaration": "request(userId, orderId, input)",
+     "specification": "R10. See LST. Errors: NOT_DELIVERED, WINDOW_CLOSED, QUANTITY."
+    },
+    {
+     "declaration": "decide(id, reviewer, decision)",
+     "specification": "R10. Admin or owning seller; refunds and restocks once."
+    }
+   ]
+  },
+  {
+   "name": "ReviewService",
+   "parents": "none",
+   "attributes": "reviews, orders, products, uow",
+   "methods": [
+    {
+     "declaration": "create(userId, input)",
+     "specification": "R15. Only for a delivered order item, once."
+    },
+    {
+     "declaration": "list(productId, filter, page)",
+     "specification": "R3, R15."
+    }
+   ]
+  },
+  {
+   "name": "SupportService",
+   "parents": "none",
+   "attributes": "tickets, orders, uow",
+   "methods": [
+    {
+     "declaration": "open / reply / setStatus / detail",
+     "specification": "R16. Owner and staff only."
+    }
+   ]
+  },
+  {
+   "name": "SellerProductService",
+   "parents": "none",
+   "attributes": "products, categories, clock, uow",
+   "methods": [
+    {
+     "declaration": "create(sellerId, input) / update(sellerId, productId, input)",
+     "specification": "R13, R12. sellerId null means admin."
+    },
+    {
+     "declaration": "adjustStock(sellerId, variantId, delta) / updatePrice",
+     "specification": "R13. Stock never below zero."
+    }
+   ]
+  },
+  {
+   "name": "AdminService",
+   "parents": "none",
+   "attributes": "users, sellers, products, categories, orders, audit, uow",
+   "methods": [
+    {
+     "declaration": "stats() / listUsers / listSellers / auditLog",
+     "specification": "R12. Dashboard and lists."
+    },
+    {
+     "declaration": "setProductStatus(actorId, productId, status)",
+     "specification": "R12. Writes the audit log."
+    },
+    {
+     "declaration": "admin product routes: create, get, update",
+     "specification": "R12. Reuse SellerProductService and write the audit log."
+    }
+   ]
+  },
+  {
+   "name": "MySqlUnitOfWork",
+   "parents": "none",
+   "attributes": "database handle, AsyncLocalStorage connection",
+   "methods": [
+    {
+     "declaration": "run(work): Promise<T>",
+     "specification": "R18, R21. One transaction; nested calls join it; deadlocks retried 3 times."
+    }
+   ]
+  },
+  {
+   "name": "Security middleware",
+   "parents": "none",
+   "attributes": "authenticate, requireAuth, requireRole, requireClientHeader, helmet",
+   "methods": [
+    {
+     "declaration": "request checks",
+     "specification": "R17. 401 without a session, 403 for the wrong role; Content-Security-Policy."
+    }
+   ]
+  }
+ ],
+ "stateMachines": [
+  {
+   "object": "Order",
+   "routine": "OrderStatusPolicy, PaymentService, OrderService, ReturnService",
+   "states": [
+    {
+     "name": "PENDING_PAYMENT",
+     "description": "Placed, stock reserved",
+     "attributes": "paymentStatus UNPAID or FAILED",
+     "transitions": {
+      "PENDING_PAYMENT": "no change: request refused or ignored",
+      "AWAITING_SHIPMENT": "card or credit succeeds, or cash on delivery chosen",
+      "SHIPPED": "impossible",
+      "DELIVERED": "impossible",
+      "CANCELLED": "buyer or admin cancels, or 30 minutes pass",
+      "REFUNDED": "impossible"
+     }
+    },
+    {
+     "name": "AWAITING_SHIPMENT",
+     "description": "Paid or cash on delivery",
+     "attributes": "all parcels PENDING",
+     "transitions": {
+      "PENDING_PAYMENT": "impossible",
+      "AWAITING_SHIPMENT": "no change: request refused or ignored",
+      "SHIPPED": "any parcel ships",
+      "DELIVERED": "impossible",
+      "CANCELLED": "cancel() while every parcel is PENDING",
+      "REFUNDED": "impossible"
+     }
+    },
+    {
+     "name": "SHIPPED",
+     "description": "At least one parcel on the way",
+     "attributes": "some parcel not DELIVERED",
+     "transitions": {
+      "PENDING_PAYMENT": "impossible",
+      "AWAITING_SHIPMENT": "impossible",
+      "SHIPPED": "no change: request refused or ignored",
+      "DELIVERED": "every parcel DELIVERED",
+      "CANCELLED": "impossible",
+      "REFUNDED": "impossible"
+     }
+    },
+    {
+     "name": "DELIVERED",
+     "description": "All parcels received",
+     "attributes": "deliveredAt set",
+     "transitions": {
+      "PENDING_PAYMENT": "impossible",
+      "AWAITING_SHIPMENT": "impossible",
+      "SHIPPED": "impossible",
+      "DELIVERED": "no change: request refused or ignored",
+      "CANCELLED": "impossible",
+      "REFUNDED": "approved returns reach the order total"
+     }
+    },
+    {
+     "name": "CANCELLED",
+     "description": "Final",
+     "attributes": "cancelledAt set",
+     "transitions": {
+      "PENDING_PAYMENT": "impossible",
+      "AWAITING_SHIPMENT": "impossible",
+      "SHIPPED": "impossible",
+      "DELIVERED": "impossible",
+      "CANCELLED": "no change: request refused or ignored",
+      "REFUNDED": "impossible"
+     }
+    },
+    {
+     "name": "REFUNDED",
+     "description": "Final",
+     "attributes": "refundedAmount equals total",
+     "transitions": {
+      "PENDING_PAYMENT": "impossible",
+      "AWAITING_SHIPMENT": "impossible",
+      "SHIPPED": "impossible",
+      "DELIVERED": "impossible",
+      "CANCELLED": "impossible",
+      "REFUNDED": "no change: request refused or ignored"
+     }
+    }
+   ]
+  },
+  {
+   "object": "Shipment",
+   "routine": "FulfillmentService",
+   "states": [
+    {
+     "name": "PENDING",
+     "description": "Waiting for the seller",
+     "attributes": "no tracking number",
+     "transitions": {
+      "PENDING": "no change: request refused or ignored",
+      "SHIPPED": "ship()",
+      "IN_TRANSIT": "impossible",
+      "OUT_FOR_DELIVERY": "impossible",
+      "DELIVERED": "impossible",
+      "CANCELLED": "order cancelled"
+     }
+    },
+    {
+     "name": "SHIPPED",
+     "description": "With the carrier",
+     "attributes": "tracking number set",
+     "transitions": {
+      "PENDING": "impossible",
+      "SHIPPED": "no change: request refused or ignored",
+      "IN_TRANSIT": "advance()",
+      "OUT_FOR_DELIVERY": "impossible",
+      "DELIVERED": "buyer confirms",
+      "CANCELLED": "impossible"
+     }
+    },
+    {
+     "name": "IN_TRANSIT",
+     "description": "Between hubs",
+     "attributes": "event recorded",
+     "transitions": {
+      "PENDING": "impossible",
+      "SHIPPED": "impossible",
+      "IN_TRANSIT": "no change: request refused or ignored",
+      "OUT_FOR_DELIVERY": "advance()",
+      "DELIVERED": "buyer confirms",
+      "CANCELLED": "impossible"
+     }
+    },
+    {
+     "name": "OUT_FOR_DELIVERY",
+     "description": "With the local courier",
+     "attributes": "event recorded",
+     "transitions": {
+      "PENDING": "impossible",
+      "SHIPPED": "impossible",
+      "IN_TRANSIT": "impossible",
+      "OUT_FOR_DELIVERY": "no change: request refused or ignored",
+      "DELIVERED": "advance() or buyer confirms",
+      "CANCELLED": "impossible"
+     }
+    },
+    {
+     "name": "DELIVERED",
+     "description": "Final",
+     "attributes": "deliveredAt set",
+     "transitions": {
+      "PENDING": "impossible",
+      "SHIPPED": "impossible",
+      "IN_TRANSIT": "impossible",
+      "OUT_FOR_DELIVERY": "impossible",
+      "DELIVERED": "no change: request refused or ignored",
+      "CANCELLED": "impossible"
+     }
+    },
+    {
+     "name": "CANCELLED",
+     "description": "Final",
+     "attributes": "never shipped",
+     "transitions": {
+      "PENDING": "impossible",
+      "SHIPPED": "impossible",
+      "IN_TRANSIT": "impossible",
+      "OUT_FOR_DELIVERY": "impossible",
+      "DELIVERED": "impossible",
+      "CANCELLED": "no change: request refused or ignored"
+     }
+    }
+   ]
+  },
+  {
+   "object": "Return",
+   "routine": "ReturnService",
+   "states": [
+    {
+     "name": "REQUESTED",
+     "description": "Waiting for a decision",
+     "attributes": "refundAmount fixed",
+     "transitions": {
+      "REQUESTED": "no change: request refused or ignored",
+      "APPROVED": "impossible",
+      "REFUNDED": "decide(approve) succeeds",
+      "REJECTED": "decide(reject)"
+     }
+    },
+    {
+     "name": "APPROVED",
+     "description": "Declared in the code but not used",
+     "attributes": "never set",
+     "transitions": {
+      "REQUESTED": "impossible",
+      "APPROVED": "no change: request refused or ignored",
+      "REFUNDED": "impossible",
+      "REJECTED": "impossible"
+     }
+    },
+    {
+     "name": "REFUNDED",
+     "description": "Final",
+     "attributes": "money and stock returned",
+     "transitions": {
+      "REQUESTED": "impossible",
+      "APPROVED": "impossible",
+      "REFUNDED": "no change: request refused or ignored",
+      "REJECTED": "impossible"
+     }
+    },
+    {
+     "name": "REJECTED",
+     "description": "Final",
+     "attributes": "decision note set",
+     "transitions": {
+      "REQUESTED": "impossible",
+      "APPROVED": "impossible",
+      "REFUNDED": "impossible",
+      "REJECTED": "no change: request refused or ignored"
+     }
+    }
+   ]
+  }
+ ],
+ "logic": [
+  {
+   "object": "CheckoutService",
+   "function": "placeOrder",
+   "includes": "",
+   "typeDefinitions": "input = {addressId, shippingMethod, couponCode?, payment}",
+   "declaration": "placeOrder(userId, input): {orderId, orderNumber, payment}",
+   "reference": "FST CheckoutService",
+   "lines": [
+    {
+     "ref": "1",
+     "code": "begin transaction"
+    },
+    {
+     "ref": "2",
+     "code": "    lock the shopper's row"
+    },
+    {
+     "ref": "3",
+     "code": "    lines = selected cart lines"
+    },
+    {
+     "ref": "4",
+     "code": "    if lines is empty: fail EMPTY_CART"
+    },
+    {
+     "ref": "5",
+     "code": "    if a line is unavailable: fail ITEM_UNAVAILABLE"
+    },
+    {
+     "ref": "6",
+     "code": "    address = owner's address, else fail NotFound"
+    },
+    {
+     "ref": "7",
+     "code": "    lock the coupon row, quote = PricingService.quote(...)"
+    },
+    {
+     "ref": "8",
+     "code": "    if coupon given and invalid: fail COUPON_INVALID"
+    },
+    {
+     "ref": "9",
+     "code": "    save order as PENDING_PAYMENT"
+    },
+    {
+     "ref": "10",
+     "code": "    InventoryService.reserve(lines)"
+    },
+    {
+     "ref": "11",
+     "code": "    count the coupon use"
+    },
+    {
+     "ref": "12",
+     "code": "    remove the bought lines from the cart"
+    },
+    {
+     "ref": "13",
+     "code": "commit, or roll everything back"
+    },
+    {
+     "ref": "14",
+     "code": "payment = PaymentService.pay(orderId)"
+    },
+    {
+     "ref": "15",
+     "code": "return order number and payment result"
+    }
+   ]
+  },
+  {
+   "object": "PaymentService",
+   "function": "pay",
+   "includes": "",
+   "typeDefinitions": "status = SUCCEEDED | PENDING | FAILED",
+   "declaration": "pay(orderId, userId, payment): PaymentOutcome",
+   "reference": "FST PaymentService",
+   "lines": [
+    {
+     "ref": "1",
+     "code": "begin transaction"
+    },
+    {
+     "ref": "2",
+     "code": "    order = lock and find the order, else fail NotFound"
+    },
+    {
+     "ref": "3",
+     "code": "    if order belongs to someone else: fail Forbidden"
+    },
+    {
+     "ref": "4",
+     "code": "    if status is not PENDING_PAYMENT: fail ALREADY_PAID"
+    },
+    {
+     "ref": "5",
+     "code": "    result = gateway(method).charge(total)"
+    },
+    {
+     "ref": "6",
+     "code": "    record the payment attempt"
+    },
+    {
+     "ref": "7",
+     "code": "    if FAILED: mark payment failed"
+    },
+    {
+     "ref": "8",
+     "code": "    else FulfillmentService.onOrderPaid(orderId)"
+    },
+    {
+     "ref": "9",
+     "code": "commit and return result"
+    }
+   ]
+  },
+  {
+   "object": "OrderService",
+   "function": "cancel",
+   "includes": "",
+   "typeDefinitions": "actor = {id, isAdmin}",
+   "declaration": "cancel(orderId, actor, reason): Order",
+   "reference": "FST OrderService",
+   "lines": [
+    {
+     "ref": "1",
+     "code": "begin transaction"
+    },
+    {
+     "ref": "2",
+     "code": "    order = lock it, else fail NotFound"
+    },
+    {
+     "ref": "3",
+     "code": "    if actor is not owner or admin: fail Forbidden"
+    },
+    {
+     "ref": "4",
+     "code": "    if not canCancel(status, parcels): fail NOT_CANCELLABLE"
+    },
+    {
+     "ref": "5",
+     "code": "    InventoryService.release(items)"
+    },
+    {
+     "ref": "6",
+     "code": "    give back the coupon use"
+    },
+    {
+     "ref": "7",
+     "code": "    if PAID: refund what is left"
+    },
+    {
+     "ref": "8",
+     "code": "    reduce sold counts"
+    },
+    {
+     "ref": "9",
+     "code": "    for each parcel: status = CANCELLED"
+    },
+    {
+     "ref": "10",
+     "code": "    order.status = CANCELLED"
+    },
+    {
+     "ref": "11",
+     "code": "commit"
+    }
+   ]
+  },
+  {
+   "object": "ReturnService",
+   "function": "request",
+   "includes": "",
+   "typeDefinitions": "line = {orderItemId, quantity}",
+   "declaration": "request(userId, orderId, input): Return",
+   "reference": "FST ReturnService",
+   "lines": [
+    {
+     "ref": "1",
+     "code": "begin transaction"
+    },
+    {
+     "ref": "2",
+     "code": "    order = lock it, else fail NotFound"
+    },
+    {
+     "ref": "3",
+     "code": "    if not owner: fail Forbidden"
+    },
+    {
+     "ref": "4",
+     "code": "    if not DELIVERED: fail NOT_DELIVERED"
+    },
+    {
+     "ref": "5",
+     "code": "    if more than 90 days since delivery: fail WINDOW_CLOSED"
+    },
+    {
+     "ref": "6",
+     "code": "    merge lines that name the same item"
+    },
+    {
+     "ref": "7",
+     "code": "    for each line"
+    },
+    {
+     "ref": "8",
+     "code": "        left = bought - already requested"
+    },
+    {
+     "ref": "9",
+     "code": "        if quantity > left: fail QUANTITY"
+    },
+    {
+     "ref": "10",
+     "code": "        amount = amount + price * quantity * coupon ratio"
+    },
+    {
+     "ref": "11",
+     "code": "    amount = min(amount, paid - refunded)"
+    },
+    {
+     "ref": "12",
+     "code": "    save the return as REQUESTED"
+    },
+    {
+     "ref": "13",
+     "code": "commit"
+    }
+   ]
+  },
+  {
+   "object": "ReturnService",
+   "function": "decide",
+   "includes": "",
+   "typeDefinitions": "decision = {approve, note?}",
+   "declaration": "decide(id, reviewer, decision): Return",
+   "reference": "FST ReturnService",
+   "lines": [
+    {
+     "ref": "1",
+     "code": "begin transaction"
+    },
+    {
+     "ref": "2",
+     "code": "    lock the order, read the return, else fail NotFound"
+    },
+    {
+     "ref": "3",
+     "code": "    if reviewer is not admin or owning seller: fail Forbidden"
+    },
+    {
+     "ref": "4",
+     "code": "    if status is not REQUESTED: fail already processed"
+    },
+    {
+     "ref": "5",
+     "code": "    if rejected: status = REJECTED, stop"
+    },
+    {
+     "ref": "6",
+     "code": "    PaymentService.refund(amount)"
+    },
+    {
+     "ref": "7",
+     "code": "    record returned quantities"
+    },
+    {
+     "ref": "8",
+     "code": "    InventoryService.release(items)"
+    },
+    {
+     "ref": "9",
+     "code": "    if order fully refunded: order.status = REFUNDED"
+    },
+    {
+     "ref": "10",
+     "code": "    status = REFUNDED"
+    },
+    {
+     "ref": "11",
+     "code": "commit"
+    }
+   ]
+  },
+  {
+   "object": "CatalogService",
+   "function": "search",
+   "includes": "",
+   "typeDefinitions": "query = {q?, category?, filters, sort, page}",
+   "declaration": "search(query, userId): Paginated<ProductCard>",
+   "reference": "FST CatalogService",
+   "lines": [
+    {
+     "ref": "1",
+     "code": "categoryIds = category and its children"
+    },
+    {
+     "ref": "2",
+     "code": "if store given and unknown: fail NotFound"
+    },
+    {
+     "ref": "3",
+     "code": "if q given"
+    },
+    {
+     "ref": "4",
+     "code": "    words = first 8 words, plural endings cut"
+    },
+    {
+     "ref": "5",
+     "code": "    require every word as a prefix (MySQL boolean mode)"
+    },
+    {
+     "ref": "6",
+     "code": "rows = active products matching words and filters"
+    },
+    {
+     "ref": "7",
+     "code": "sort; relevance weights title matches 10 times"
+    },
+    {
+     "ref": "8",
+     "code": "return one page and the total"
+    },
+    {
+     "ref": "9",
+     "code": "if first page of a search: log the word"
+    }
+   ]
+  },
+  {
+   "object": "CartLines",
+   "function": "add",
+   "includes": "",
+   "typeDefinitions": "line = {variantId: positive integer, quantity: 1..99}",
+   "declaration": "add(variantId, quantity): CartLines",
+   "reference": "FST CartLines",
+   "lines": [
+    {
+     "ref": "1",
+     "code": "if variantId or quantity is not a positive integer: fail"
+    },
+    {
+     "ref": "2",
+     "code": "line = line with this variantId"
+    },
+    {
+     "ref": "3",
+     "code": "if line exists: new quantity = min(99, line.quantity + quantity)"
+    },
+    {
+     "ref": "4",
+     "code": "else append {variantId, min(99, quantity)}"
+    },
+    {
+     "ref": "5",
+     "code": "return a new CartLines; the old one is unchanged"
+    }
+   ]
+  },
+  {
+   "object": "FulfillmentService",
+   "function": "syncOrder",
+   "includes": "",
+   "typeDefinitions": "OrderStatus, ShipmentStatus",
+   "declaration": "syncOrder(orderId)",
+   "reference": "FST FulfillmentService",
+   "lines": [
+    {
+     "ref": "1",
+     "code": "status = OrderStatusPolicy.deriveFromShipments(order.status, parcels)"
+    },
+    {
+     "ref": "2",
+     "code": "if status becomes DELIVERED"
+    },
+    {
+     "ref": "3",
+     "code": "    set deliveredAt"
+    },
+    {
+     "ref": "4",
+     "code": "    if cash on delivery: record the collected payment"
+    },
+    {
+     "ref": "5",
+     "code": "else if status changed: save it"
+    }
+   ]
+  }
+ ]
+}

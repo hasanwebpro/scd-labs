@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Design tokens: the shop's own marketplace palette (orange accent, dense grids). */
+@theme {
+  --color-brand: #f26a1b;
+  --color-brand-dark: #d9580d;
+  --color-brand-deep: #c2470a;
+  --color-brand-soft: #fff1e8;
+  --color-ink: #222222;
+  --color-muted: #777777;
+  --color-line: #ececec;
+  --color-trust: #0a8800;
+  --color-trust-soft: #ecf8ea;
+  --color-danger: #e02020;
+  --font-sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-white text-ink antialiased; font-size: 14px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+.container-x { @apply mx-auto w-full max-w-[1384px] px-3 sm:px-5 xl:px-8; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.card { @apply rounded-xl border border-line bg-white; }
+.input { @apply h-10 w-full rounded-lg border border-[#d9d9d9] bg-white px-3 text-[14px] outline-none transition focus:border-ink; }
+.label { @apply mb-1 block text-[13px] font-medium text-[#555]; }
+.table-x { @apply w-full text-left text-[13px]; }
+.table-x th { @apply border-b border-line bg-[#fafafa] px-3 py-2 font-semibold text-[#555]; }
+.table-x td { @apply border-b border-line px-3 py-2 align-middle; }
+/* On narrow screens a wide table scrolls sideways instead of crushing its columns. */
+.overflow-x-auto > .table-x { min-width: 640px; }
+@keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+.skeleton { background: linear-gradient(90deg,#f2f2f2 25%,#e8e8e8 37%,#f2f2f2 63%); background-size: 800px 100%; animation: shimmer 1.3s infinite linear; }
+@keyframes pop { 0% { transform: scale(.96); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+.animate-pop { animation: pop .16s ease-out; }

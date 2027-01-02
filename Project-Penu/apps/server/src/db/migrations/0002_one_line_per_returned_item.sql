@@ -1,0 +1,1 @@
+ALTER TABLE `return_items` ADD CONSTRAINT `return_items_line_uq` UNIQUE(`return_id`,`order_item_id`);
